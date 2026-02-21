@@ -4,18 +4,23 @@ import { motion } from "framer-motion";
 
 export const CTA = () => {
     return (
-        <section className="py-32 bg-black">
+        <section className="py-4 bg-black pt-default pb-default">
             <div className="container flex flex-col items-center justify-center text-center">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    className="flex flex-col md:flex-row gap-6"
+                    className="flex flex-col items-center gap-12"
                 >
-                    <button className="px-10 py-4 border border-white heading-premium hover:bg-white hover:text-black transition-colors rounded-full text-sm tracking-widest">
+                    <button className="w-full h-[50px] md:w-[400px] border border-[#007FFF] hover:bg-[#007FFF]/10 transition-colors rounded-2xl text-sm md:text-base font-bold tracking-[0.3em] text-white">
                         SEE MORE WORK
                     </button>
-                    <button className="px-10 py-4 bg-gold text-black heading-premium hover:opacity-80 transition-opacity rounded-full text-sm tracking-widest">
+
+                    <span className="text-4xl md:text-5xl font-bold text-white tracking-widest">
+                        OR
+                    </span>
+
+                    <button className="w-full h-[50px] md:w-[400px] border border-[#007FFF] hover:bg-[#007FFF]/10 transition-colors rounded-2xl text-sm md:text-base font-bold tracking-[0.3em] text-white">
                         REQUEST A MEETING
                     </button>
                 </motion.div>

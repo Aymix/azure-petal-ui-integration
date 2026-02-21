@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export const About = () => {
     return (
-        <section className="py-48 bg-black">
+        <section className="py-6 bg-black">
             <div className="pb-default container flex flex-col md:flex-row items-start gap-16 md:gap-32">
                 <div className="flex-1 space-y-12">
                     <div className="space-y-4">
@@ -14,14 +14,14 @@ export const About = () => {
                             viewport={{ once: true }}
                             className="text-6xl md:text-8xl heading-premium tracking-[0.1em] text-white"
                         >
-                            DISRUPTIVE
+                            AZURE PETAL
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.1 }}
-                            className="text-gold text-lg md:text-xl font-bold tracking-wider leading-snug uppercase max-w-2xl"
+                            className="text-[#007FFF] text-lg md:text-xl font-bold tracking-wider leading-snug uppercase max-w-2xl"
                         >
                             WE ARE YOUR STRATEGY, INNOVATION, CREATIVE AND PRODUCTION PARTNER.
                         </motion.p>

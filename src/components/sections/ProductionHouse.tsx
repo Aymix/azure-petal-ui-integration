@@ -5,7 +5,7 @@ import { Play } from "lucide-react";
 
 export const ProductionHouse = () => {
     return (
-        <section className="py-32 bg-black text-center border-t border-white/5">
+        <section className="py-4 bg-black text-center border-t border-white/5">
             <div className="pb-default container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -14,7 +14,7 @@ export const ProductionHouse = () => {
                     className="mb-12"
                 >
                     <span className="text-muted text-[10px] tracking-[0.4em] uppercase mb-4 block">Creative Studio</span>
-                    <h2 className="text-4xl md:text-7xl heading-premium">DISRUPTIVE PRODUCTION HOUSE</h2>
+                    <h2 className="text-4xl md:text-7xl heading-premium">AZURE PETAL PRODUCTION HOUSE</h2>
                 </motion.div>
             </div>
 

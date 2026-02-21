@@ -7,6 +7,7 @@ import { Marquee } from "@/components/sections/Marquee";
 import { Divisions } from "@/components/sections/Divisions";
 import { ProductionHouse } from "@/components/sections/ProductionHouse";
 import { Projects } from "@/components/sections/Projects";
+import { FeaturedInterview } from "@/components/sections/FeaturedInterview";
 import { Interviews } from "@/components/sections/Interviews";
 import { Gallery } from "@/components/sections/Gallery";
 import { CTA } from "@/components/sections/CTA";
@@ -26,6 +27,7 @@ export default function Home() {
       <Divisions />
       <ProductionHouse />
       <Projects />
+      <FeaturedInterview />
       <Interviews />
       <Gallery />
       <CTA />

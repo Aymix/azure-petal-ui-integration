@@ -25,7 +25,7 @@ export const Marquee = () => {
             <motion.div style={{ x }} className="flex gap-12 md:gap-24 items-center">
                 {[...items, ...items, ...items, ...items].map((item, i) => (
                     <div key={i} className="flex items-center gap-12 md:gap-24">
-                        <span className="text-4xl md:text-8xl heading-premium text-white/40 tracking-wider">
+                        <span className="text-4xl md:text-8xl heading-premium text-white/40 tracking-wider hover:text-white transition-colors duration-300 cursor-default">
                             {item}
                         </span>
                         <div className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-white/20" />

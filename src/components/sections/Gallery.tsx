@@ -13,7 +13,7 @@ export const Gallery = () => {
     ];
 
     return (
-        <section className="py-32 bg-black overflow-hidden">
+        <section className="py-4 bg-black overflow-hidden">
             <div className="container mb-12">
                 <h2 className="text-[10px] tracking-[0.5em] text-muted uppercase text-center md:text-left">Visual Flux</h2>
             </div>

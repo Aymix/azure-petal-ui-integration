@@ -1,24 +1,57 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 export const Projects = () => {
     const projects = [
-        { title: "BINANCE", type: "Digital Campaign", color: "bg-[#F3BA2F]" },
-        { title: "BECKHAM", type: "Metaverse Experience", url: "https://images.unsplash.com/photo-1614850523296-e8c041de439f?q=80&w=2070&auto=format&fit=crop" },
+        { title: "BECKHAM", type: "Metaverse Experience", video: "/beckham.mp4" },
+        { title: "BINANCE", type: "Digital Campaign", color: "bg-[#007FFF]" },
         { title: "MASHREQ", type: "Corporate Strategy", url: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" },
     ];
 
+    const headerRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: headerRef,
+        offset: ["start 90%", "end center"]
+    });
+    const pathLength = useSpring(
+        useTransform(scrollYProgress, [0, 1], [0, 1]),
+        { stiffness: 80, damping: 25, restDelta: 0.001 }
+    );
+    const lineOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
+
     return (
-        <section className="bg-black pt-24">
+        <section className="bg-black">
             {/* Header Section */}
-            <div className="pb-default pt-default container flex flex-col items-center mb-24">
-                <motion.div
-                    initial={{ height: 0 }}
-                    whileInView={{ height: 100 }}
-                    viewport={{ once: true }}
-                    className="pb-default pt-default w-[1px] bg-gradient-to-b from-transparent via-gold to-transparent mb-12"
-                />
+            <div ref={headerRef} className=" pt-8 container flex flex-col items-center mb-24">
+                {/* Scroll-driven SVG wave line */}
+                <motion.div style={{ opacity: lineOpacity }} className="">
+                    <svg
+                        viewBox="0 0 40 480"
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-8 h-[28rem]"
+                        fill="none"
+                    >
+                        <motion.path
+                            d="M20,0 C5,20 35,40 20,60 C5,80 35,100 20,120 C5,140 35,160 20,180 C5,200 35,220 20,240 C5,260 35,280 20,300 C5,320 35,340 20,360 C5,380 35,400 20,420 C5,440 35,460 20,480"
+                            stroke="#007FFF"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            fill="none"
+                            style={{ pathLength }}
+                        />
+                        <motion.path
+                            d="M25,0 C10,20 40,40 25,60 C10,80 40,100 25,120 C10,140 40,160 25,180 C10,200 40,220 25,240 C10,260 40,280 25,300 C10,320 40,340 25,360 C10,380 40,400 25,420 C10,440 40,460 25,480"
+                            stroke="#007FFF"
+                            strokeWidth="0.5"
+                            strokeLinecap="round"
+                            fill="none"
+                            opacity={0.3}
+                            style={{ pathLength }}
+                        />
+                    </svg>
+                </motion.div>
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -38,14 +71,23 @@ export const Projects = () => {
                         viewport={{ once: true }}
                         className="relative h-[80vh] w-full border-t border-white/10 overflow-hidden group cursor-pointer"
                     >
-                        {proj.url ? (
+                        {proj.video ? (
+                            <video
+                                src={proj.video}
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                className="absolute inset-0 w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+                            />
+                        ) : proj.url ? (
                             <img src={proj.url} alt={proj.title} className="absolute inset-0 w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
                         ) : (
                             <div className={`absolute inset-0 ${proj.color} opacity-80 group-hover:opacity-100 transition-opacity`} />
                         )}
 
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none group-hover:scale-110 transition-transform duration-500 container">
-                            <span className="text-gold text-xs tracking-[0.5em] mb-4">{proj.type}</span>
+                            <span className="text-[#007FFF] text-xs tracking-[0.5em] mb-4">{proj.type}</span>
                             <h2 className="text-6xl md:text-9xl heading-premium text-white">{proj.title}</h2>
                         </div>
 

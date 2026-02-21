@@ -11,7 +11,7 @@ export const Divisions = () => {
     ];
 
     return (
-        <section className="py-64 bg-black">
+        <section className="py-4 bg-black">
             <div className="pt-default pb-default container grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
                 {divisions.map((div, i) => (
                     <motion.div

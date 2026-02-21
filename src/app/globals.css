@@ -3,7 +3,7 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
-  --gold: #FFD700;
+  --gold: #007FFF;
   --muted: #A0A0A0;
 }
 
@@ -17,8 +17,7 @@
 }
 
 * {
-  margin: 0;
-  padding: 0;
+
   box-sizing: border-box;
 }
 
