@@ -11,13 +11,21 @@ import { FeaturedInterview } from "@/components/sections/FeaturedInterview";
 import { Interviews } from "@/components/sections/Interviews";
 import { Gallery } from "@/components/sections/Gallery";
 import { CTA } from "@/components/sections/CTA";
+import { useState } from "react";
+import { Navbar } from "@/components/sections/Navbar";
+import { Menu } from "@/components/sections/Menu";
 import { Footer } from "@/components/sections/Footer";
 import { CurvedLine } from "@/components/sections/CurvedLine";
 
 export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-    <main className="min-h-screen bg-black overflow-x-hidden">
+    <main className="min-h-screen bg-black overflow-x-hidden pt-24 md:pt-0">
       <div className="grain-overlay" />
+
+      <Navbar onMenuOpen={() => setIsMenuOpen(true)} />
+      <Menu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       <Hero />
       <Manifesto />

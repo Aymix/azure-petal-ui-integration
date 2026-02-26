@@ -2,14 +2,16 @@
 
 import { motion } from "framer-motion";
 
+import Image from "next/image";
+
 export const Gallery = () => {
     const images = [
-        "https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=2070&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1974&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=2079&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=1964&auto=format&fit=crop"
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=2069&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=1974&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1488590528505-98d2b5958455?q=80&w=2070&auto=format&fit=crop"
     ];
 
     return (
@@ -26,10 +28,11 @@ export const Gallery = () => {
                             whileHover={{ scale: 1.05, zIndex: 10 }}
                             className="relative h-full overflow-hidden border border-black/20"
                         >
-                            <img
+                            <Image
                                 src={img}
                                 alt={`Gallery icon ${i}`}
-                                className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                                fill
+                                className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
                             />
                         </motion.div>
                     ))}

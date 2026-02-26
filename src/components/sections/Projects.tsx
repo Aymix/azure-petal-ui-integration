@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import Image from "next/image";
 
 export const Projects = () => {
     const projects = [
@@ -81,7 +82,12 @@ export const Projects = () => {
                                 className="absolute inset-0 w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
                             />
                         ) : proj.url ? (
-                            <img src={proj.url} alt={proj.title} className="absolute inset-0 w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
+                            <Image
+                                src={proj.url}
+                                alt={proj.title}
+                                fill
+                                className="object-cover opacity-50 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+                            />
                         ) : (
                             <div className={`absolute inset-0 ${proj.color} opacity-80 group-hover:opacity-100 transition-opacity`} />
                         )}
