@@ -37,25 +37,7 @@ export const About = () => {
                             Disruptive brings together a team and network of global experts, special advisors, world-class talent,
                             change-makers and sector-defining organizations to amplify your impact.
                         </motion.p>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.3 }}
-                        >
-                            Serving as an extension of your team, Disruptive provides strategic, innovative, creative and
-                            production solutions to enhance your capabilities and expand your competitive edge.
-                        </motion.p>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.4 }}
-                        >
-                            Disruptive supports leaders, businesses, brands, and agencies to achieve their objectives while
-                            blending human intelligence and artificial intelligence to provide a holistic end-to-end solution,
-                            paving the way towards, future-fit market creation.
-                        </motion.p>
+
                     </div>
                 </div>
 

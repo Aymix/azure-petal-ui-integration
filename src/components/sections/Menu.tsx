@@ -12,10 +12,10 @@ export const Menu = ({ isOpen, onClose }: MenuProps) => {
     // Background scroll is allowed as per user request
 
     const menuItems = [
-        { title: "HOME", href: "#home" },
-        { title: "OUR WORK", href: "#work" },
+        { title: "HOME", href: "/" },
+        { title: "OUR PROJECTS", href: "/our-projects" },
         { title: "OUR STORY", href: "/our-story" },
-        { title: "REQUEST A MEETING", href: "#contact" }
+        { title: "REQUEST A MEETING", href: "/contact-us" }
     ];
 
     return (
@@ -37,25 +37,6 @@ export const Menu = ({ isOpen, onClose }: MenuProps) => {
                         className="absolute inset-0 md:left-1/2 md:right-0 bg-[#BFC0C0]/60 backdrop-blur-xl z-0"
                     />
 
-                    {/* Top Navigation inside Menu */}
-                    <div className="absolute top-0 left-0 w-full h-24 md:h-32 px-6 flex items-center justify-between z-20">
-                        {/* Logo */}
-                        <div className="w-10 h-10 flex items-center justify-center border border-white/20 rounded-lg">
-                            <span className="text-xl font-bold text-white">D</span>
-                        </div>
-
-                        {/* Close Button */}
-                        <button
-                            onClick={onClose}
-                            className="group flex items-center gap-2"
-                        >
-                            <span className="text-[10px] tracking-[0.4em] uppercase text-white/70 group-hover:text-[#007FFF] transition-colors">Close.</span>
-                            <div className="w-6 h-6 flex items-center justify-center relative">
-                                <span className="absolute w-full h-[1px] bg-white group-hover:bg-[#007FFF] rotate-45 transition-colors" />
-                                <span className="absolute w-full h-[1px] bg-white group-hover:bg-[#007FFF] -rotate-45 transition-colors" />
-                            </div>
-                        </button>
-                    </div>
 
                     {/* Content Section */}
                     <div className="relative w-full h-full flex flex-col md:flex-row">
@@ -107,7 +88,7 @@ export const Menu = ({ isOpen, onClose }: MenuProps) => {
 
                                 <div className="mt-12 flex flex-col items-center gap-2">
                                     <span className="text-xs tracking-[1em] text-black/60 uppercase">Disrupt or be</span>
-                                    <span className="text-2xl font-bold text-[#007FFF] tracking-[0.3em] uppercase italic">Disrupted</span>
+                                    <span className="text-2xl font-bold text-[#007FFF] tracking-[0.3em] uppercase">Disrupted</span>
                                 </div>
                             </motion.div>
                         </motion.div>

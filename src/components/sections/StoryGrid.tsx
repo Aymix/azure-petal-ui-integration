@@ -70,8 +70,8 @@ export const StoryGrid = () => {
                         >
                             <div className="relative aspect-[16/10] overflow-hidden mb-6 rounded-sm">
                                 <Image
-                                    src={story.image.startsWith('/') ? defaultImage : story.image}
-                                    alt={story.title}
+                                    src={story.image && story.image.startsWith('http') ? story.image : defaultImage}
+                                    alt={story.title || "Story image"}
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                                 />

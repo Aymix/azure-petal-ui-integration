@@ -13,7 +13,7 @@ export const Footer = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-16 w-full mb-32">
                     <div className="flex flex-col gap-4">
                         <span className="text-[#007FFF] text-[10px] tracking-[0.3em] uppercase">Contact</span>
-                        <p className="text-xl">hello@disruptive.ae</p>
+                        <p className="text-xl">hello@disruptive.art</p>
                         <p className="text-muted">+971 4 000 0000</p>
                     </div>
                     <div className="flex flex-col gap-4">

@@ -24,7 +24,11 @@ export default function Home() {
     <main className="min-h-screen bg-black overflow-x-hidden pt-24 md:pt-0">
       <div className="grain-overlay" />
 
-      <Navbar onMenuOpen={() => setIsMenuOpen(true)} />
+      <Navbar
+        isOpen={isMenuOpen}
+        onMenuOpen={() => setIsMenuOpen(true)}
+        onMenuClose={() => setIsMenuOpen(false)}
+      />
       <Menu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       <Hero />
